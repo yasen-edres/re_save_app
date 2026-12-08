@@ -1,5 +1,5 @@
 name: re_save_app
-description: "A new Flutter project."
+description: "re_save_app"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -38,7 +38,7 @@ dependencies:
   flutter_native_splash: ^2.4.7
   google_fonts: ^6.3.2
   auto_size_text: ^3.0.0
-  icons_plus: ^5.0.0
+  flutter_svg: ^2.0.17
   flutter_localization: ^0.3.3
   carousel_slider: ^5.1.1
   dialog: ^0.8.0
@@ -68,8 +68,8 @@ dependencies:
   flutter_map: ^8.2.2
   latlong2: ^0.9.1
   geolocator: ^14.0.2
-  permission_handler: ^12.0.1
   geocoding: ^4.0.0
+  permission_handler: ^13.0.2
 
 dev_dependencies:
   flutter_test:
@@ -83,6 +83,7 @@ dev_dependencies:
   flutter_lints: ^5.0.0
   build_runner: ^2.10.4
   json_serializable: ^6.11.2
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -128,3 +129,10 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/icons/launcher_icon.png"
+  min_sdk_android: 21
+  remove_alpha_ios: true

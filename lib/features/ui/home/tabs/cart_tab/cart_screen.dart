@@ -150,8 +150,43 @@ class _CartScreenState extends State<CartScreen> {
             ),
           );
         } else if (state is CartError) {
-          return Center(
-            child: Text(state.errorMessage, style: AppStyles.bold22Black),
+          return Scaffold(
+            appBar: AppBar(
+              leading: IconButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                icon: Icon(CupertinoIcons.back),
+              ),
+            ),
+            body: Center(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      CupertinoIcons.exclamationmark_triangle,
+                      color: AppColors.redColor,
+                      size: 40,
+                    ),
+                    SizedBox(height: 12.h),
+                    Text(
+                      state.errorMessage,
+                      style: AppStyles.bold16Black,
+                      textAlign: TextAlign.center,
+                    ),
+                    SizedBox(height: 12.h),
+                    TextButton(
+                      onPressed: () {
+                        context.read<CartViewModel>().getCart();
+                      },
+                      child: Text('إعادة المحاولة', style: AppStyles.bold16Green),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           );
         } else {
           String? message = context.read<CartViewModel>().cartMessage;

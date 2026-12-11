@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:re_save_app/api/model/json_helpers.dart';
 
 part 'get_cart_response_dto.g.dart';
 
@@ -29,9 +30,9 @@ class GetCartResponseDto {
 
 @JsonSerializable()
 class DataDto {
-  @JsonKey(name: "id")
+  @JsonKey(name: "id", fromJson: parseNullableInt)
   final int? id;
-  @JsonKey(name: "user_id")
+  @JsonKey(name: "user_id", fromJson: parseNullableInt)
   final int? userId;
   @JsonKey(name: "address")
   final dynamic? address;
@@ -43,9 +44,9 @@ class DataDto {
   final dynamic? riderId;
   @JsonKey(name: "status")
   final String? status;
-  @JsonKey(name: "total_quantity")
+  @JsonKey(name: "total_quantity", fromJson: parseNullableString)
   final String? totalQuantity;
-  @JsonKey(name: "total_points")
+  @JsonKey(name: "total_points", fromJson: parseNullableInt)
   final int? totalPoints;
   @JsonKey(name: "scheduled_at")
   final dynamic? scheduledAt;
@@ -83,19 +84,19 @@ class DataDto {
 
 @JsonSerializable()
 class ItemsDto {
-  @JsonKey(name: "id")
+  @JsonKey(name: "id", fromJson: parseNullableInt)
   final int? id;
-  @JsonKey(name: "order_id")
+  @JsonKey(name: "order_id", fromJson: parseNullableInt)
   final int? orderId;
-  @JsonKey(name: "item_id")
+  @JsonKey(name: "item_id", fromJson: parseNullableInt)
   final int? itemId;
-  @JsonKey(name: "estimated_quantity")
+  @JsonKey(name: "estimated_quantity", fromJson: parseNullableString)
   final String? estimatedQuantity;
   @JsonKey(name: "actual_quantity")
   final dynamic? actualQuantity;
-  @JsonKey(name: "price")
+  @JsonKey(name: "price", fromJson: parseNullableString)
   final String? price;
-  @JsonKey(name: "points_earned")
+  @JsonKey(name: "points_earned", fromJson: parseNullableInt)
   final int? pointsEarned;
   @JsonKey(name: "created_at")
   final String? createdAt;
@@ -131,7 +132,7 @@ class ItemsDto {
 
 @JsonSerializable()
 class ItemDto {
-  @JsonKey(name: "id")
+  @JsonKey(name: "id", fromJson: parseNullableInt)
   final int? id;
   @JsonKey(name: "name")
   final String? name;
@@ -141,7 +142,7 @@ class ItemDto {
   final String? image;
   @JsonKey(name: "pricing_type")
   final String? pricingType;
-  @JsonKey(name: "price")
+  @JsonKey(name: "price", fromJson: parseNullableString)
   final String? price;
   @JsonKey(name: "is_active")
   final bool? isActive;

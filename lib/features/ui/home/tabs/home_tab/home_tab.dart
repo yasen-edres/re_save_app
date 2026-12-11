@@ -463,12 +463,12 @@ class _HomeTabState extends State<HomeTab> {
                             ),
                           );
                         } else {
-                          // Show real items if available, otherwise show shimmer placeholders
+                          // Show real items if available, empty state on success with no items, or shimmer while initializing
                           if (items.isNotEmpty) {
                             return SizedBox(
                               height: 510.h,
                               child: GridView.builder(
-                                itemCount: 4,
+                                itemCount: items.length > 4 ? 4 : items.length,
                                 physics: NeverScrollableScrollPhysics(),
                                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 2,
@@ -479,6 +479,16 @@ class _HomeTabState extends State<HomeTab> {
                                 itemBuilder: (context, index) {
                                   return CategoryItem(item: items[index]);
                                 },
+                              ),
+                            );
+                          } else if (categoryState is CategorySuccessState) {
+                            return SizedBox(
+                              height: 200.h,
+                              child: Center(
+                                child: Text(
+                                  'لا توجد عناصر متاحة حالياً',
+                                  style: AppStyles.bold16Black,
+                                ),
                               ),
                             );
                           } else {

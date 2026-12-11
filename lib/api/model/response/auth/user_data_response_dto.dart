@@ -1,10 +1,11 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:re_save_app/api/model/json_helpers.dart';
 
 part 'user_data_response_dto.g.dart';
 
 @JsonSerializable()
 class UserDataResponseDto {
-  @JsonKey(name: "id")
+  @JsonKey(name: "id", fromJson: parseNullableInt)
   final int? id;
   @JsonKey(name: "name")
   final String? name;
@@ -14,7 +15,7 @@ class UserDataResponseDto {
   final dynamic? phone;
   @JsonKey(name: "email_verified_at")
   final dynamic? emailVerifiedAt;
-  @JsonKey(name: "points")
+  @JsonKey(name: "points", fromJson: parseNullableInt)
   final int? points;
   @JsonKey(name: "level")
   final String? level;

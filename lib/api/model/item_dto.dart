@@ -1,10 +1,11 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:re_save_app/api/model/json_helpers.dart';
 
 part 'item_dto.g.dart';
 
 @JsonSerializable()
 class ItemDto {
-  @JsonKey(name: "id")
+  @JsonKey(name: "id", fromJson: parseNullableInt)
   final int? id;
 
   @JsonKey(name: "name")

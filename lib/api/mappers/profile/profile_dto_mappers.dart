@@ -5,7 +5,7 @@ import '../../model/profile_dto.dart';
 extension ProfileDtoMapper on ProfileDto {
   Profile toProfile() {
     return Profile(
-      id: id,
+      id: id?.toString(),
       name: name,
       email: email,
       phone: phone,

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:re_save_app/domain/entities/response/public/item.dart';
@@ -40,14 +41,15 @@ class CategoryViewModel extends Cubit<CategoryState> {
   }
 
   Future<void> getItems() async {
-    emit(CategoryInitialState());
+    emit(CategoryLoadingState());
     try {
       final response = await getItemsUseCase.invoke();
 
       items = response.items ?? [];
 
       emit(CategorySuccessState(items: items, tabIndex: tabIndex));
-    } catch (e) {
+    } catch (e, stackTrace) {
+      debugPrint('CategoryViewModel.getItems error: $e\n$stackTrace');
       emit(CategoryErrorState(e.toString()));
     }
   }

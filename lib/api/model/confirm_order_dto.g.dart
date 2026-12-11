@@ -8,15 +8,15 @@ part of 'confirm_order_dto.dart';
 
 ConfirmOrderDto _$ConfirmOrderDtoFromJson(Map<String, dynamic> json) =>
     ConfirmOrderDto(
-      id: (json['id'] as num?)?.toInt(),
-      userId: (json['user_id'] as num?)?.toInt(),
+      id: parseNullableInt(json['id']),
+      userId: parseNullableInt(json['user_id']),
       address: json['address'],
       latitude: json['latitude'],
       longitude: json['longitude'],
       riderId: json['rider_id'],
       status: json['status'] as String?,
-      totalQuantity: (json['total_quantity'] as num?)?.toInt(),
-      totalPoints: (json['total_points'] as num?)?.toInt(),
+      totalQuantity: parseNullableInt(json['total_quantity']),
+      totalPoints: parseNullableInt(json['total_points']),
       scheduledAt: json['scheduled_at'] as String?,
       createdAt: json['created_at'] as String?,
       updatedAt: json['updated_at'] as String?,

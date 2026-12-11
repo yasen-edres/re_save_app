@@ -7,7 +7,7 @@ part of 'item_dto.dart';
 // **************************************************************************
 
 ItemDto _$ItemDtoFromJson(Map<String, dynamic> json) => ItemDto(
-  id: (json['id'] as num?)?.toInt(),
+  id: parseNullableInt(json['id']),
   name: json['name'] as String?,
   description: json['description'] as String?,
   image: json['image'] as String?,

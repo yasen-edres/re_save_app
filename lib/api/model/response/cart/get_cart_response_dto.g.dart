@@ -23,15 +23,15 @@ Map<String, dynamic> _$GetCartResponseDtoToJson(GetCartResponseDto instance) =>
     };
 
 DataDto _$DataDtoFromJson(Map<String, dynamic> json) => DataDto(
-  id: (json['id'] as num?)?.toInt(),
-  userId: (json['user_id'] as num?)?.toInt(),
+  id: parseNullableInt(json['id']),
+  userId: parseNullableInt(json['user_id']),
   address: json['address'],
   latitude: json['latitude'],
   longitude: json['longitude'],
   riderId: json['rider_id'],
   status: json['status'] as String?,
-  totalQuantity: json['total_quantity'] as String?,
-  totalPoints: (json['total_points'] as num?)?.toInt(),
+  totalQuantity: parseNullableString(json['total_quantity']),
+  totalPoints: parseNullableInt(json['total_points']),
   scheduledAt: json['scheduled_at'],
   createdAt: json['created_at'] as String?,
   updatedAt: json['updated_at'] as String?,
@@ -57,13 +57,13 @@ Map<String, dynamic> _$DataDtoToJson(DataDto instance) => <String, dynamic>{
 };
 
 ItemsDto _$ItemsDtoFromJson(Map<String, dynamic> json) => ItemsDto(
-  id: (json['id'] as num?)?.toInt(),
-  orderId: (json['order_id'] as num?)?.toInt(),
-  itemId: (json['item_id'] as num?)?.toInt(),
-  estimatedQuantity: json['estimated_quantity'] as String?,
+  id: parseNullableInt(json['id']),
+  orderId: parseNullableInt(json['order_id']),
+  itemId: parseNullableInt(json['item_id']),
+  estimatedQuantity: parseNullableString(json['estimated_quantity']),
   actualQuantity: json['actual_quantity'],
-  price: json['price'] as String?,
-  pointsEarned: (json['points_earned'] as num?)?.toInt(),
+  price: parseNullableString(json['price']),
+  pointsEarned: parseNullableInt(json['points_earned']),
   createdAt: json['created_at'] as String?,
   updatedAt: json['updated_at'] as String?,
   image: json['image'],
@@ -87,12 +87,12 @@ Map<String, dynamic> _$ItemsDtoToJson(ItemsDto instance) => <String, dynamic>{
 };
 
 ItemDto _$ItemDtoFromJson(Map<String, dynamic> json) => ItemDto(
-  id: (json['id'] as num?)?.toInt(),
+  id: parseNullableInt(json['id']),
   name: json['name'] as String?,
   description: json['description'] as String?,
   image: json['image'] as String?,
   pricingType: json['pricing_type'] as String?,
-  price: json['price'] as String?,
+  price: parseNullableString(json['price']),
   isActive: json['is_active'] as bool?,
   createdAt: json['created_at'],
   updatedAt: json['updated_at'],

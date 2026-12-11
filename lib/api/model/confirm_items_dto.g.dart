@@ -8,13 +8,13 @@ part of 'confirm_items_dto.dart';
 
 ConfirmItemsDto _$ConfirmItemsDtoFromJson(Map<String, dynamic> json) =>
     ConfirmItemsDto(
-      id: (json['id'] as num?)?.toInt(),
-      orderId: (json['order_id'] as num?)?.toInt(),
-      itemId: (json['item_id'] as num?)?.toInt(),
-      estimatedQuantity: json['estimated_quantity'] as String?,
+      id: parseNullableInt(json['id']),
+      orderId: parseNullableInt(json['order_id']),
+      itemId: parseNullableInt(json['item_id']),
+      estimatedQuantity: parseNullableString(json['estimated_quantity']),
       actualQuantity: json['actual_quantity'],
-      price: json['price'] as String?,
-      pointsEarned: (json['points_earned'] as num?)?.toInt(),
+      price: parseNullableString(json['price']),
+      pointsEarned: parseNullableInt(json['points_earned']),
       createdAt: json['created_at'] as String?,
       updatedAt: json['updated_at'] as String?,
       image: json['image'],

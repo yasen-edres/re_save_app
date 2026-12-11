@@ -7,7 +7,7 @@ class User {
   final String? level;
   final String? updatedAt;
   final String? createdAt;
-  final int? id;
+  final String? id;
 
   User({
     this.name,
@@ -28,11 +28,11 @@ class User {
       email: json['email'],
       phone: json['phone'],
       image: json['image'],
-      points: json['points'],
+      points: json['points'] == null ? null : int.tryParse(json['points'].toString()),
       level: json['level'],
       updatedAt: json['updated_at'],
       createdAt: json['created_at'],
-      id: json['id'],
+      id: json['id']?.toString(),
     );
   }
 

@@ -1,5 +1,5 @@
 class Profile {
-  final int? id;
+  final String? id;
   final String? name;
   final String? email;
   final String? phone;
@@ -43,7 +43,7 @@ class Profile {
 
   factory Profile.fromJson(Map<String, dynamic> json) {
     return Profile(
-      id: json['id'],
+      id: json['id']?.toString(),
       name: json['name'],
       email: json['email'],
       phone: json['phone'],

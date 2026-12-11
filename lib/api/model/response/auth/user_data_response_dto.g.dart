@@ -8,12 +8,12 @@ part of 'user_data_response_dto.dart';
 
 UserDataResponseDto _$UserDataResponseDtoFromJson(Map<String, dynamic> json) =>
     UserDataResponseDto(
-      id: (json['id'] as num?)?.toInt(),
+      id: parseNullableInt(json['id']),
       name: json['name'] as String?,
       email: json['email'] as String?,
       phone: json['phone'],
       emailVerifiedAt: json['email_verified_at'],
-      points: (json['points'] as num?)?.toInt(),
+      points: parseNullableInt(json['points']),
       level: json['level'] as String?,
       createdAt: json['created_at'] as String?,
       updatedAt: json['updated_at'] as String?,

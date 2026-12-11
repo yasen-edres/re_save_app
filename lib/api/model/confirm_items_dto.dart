@@ -1,22 +1,23 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:re_save_app/api/model/json_helpers.dart';
 
 part 'confirm_items_dto.g.dart';
 
 @JsonSerializable()
 class ConfirmItemsDto {
-  @JsonKey(name: "id")
+  @JsonKey(name: "id", fromJson: parseNullableInt)
   final int? id;
-  @JsonKey(name: "order_id")
+  @JsonKey(name: "order_id", fromJson: parseNullableInt)
   final int? orderId;
-  @JsonKey(name: "item_id")
+  @JsonKey(name: "item_id", fromJson: parseNullableInt)
   final int? itemId;
-  @JsonKey(name: "estimated_quantity")
+  @JsonKey(name: "estimated_quantity", fromJson: parseNullableString)
   final String? estimatedQuantity;
   @JsonKey(name: "actual_quantity")
   final dynamic? actualQuantity;
-  @JsonKey(name: "price")
+  @JsonKey(name: "price", fromJson: parseNullableString)
   final String? price;
-  @JsonKey(name: "points_earned")
+  @JsonKey(name: "points_earned", fromJson: parseNullableInt)
   final int? pointsEarned;
   @JsonKey(name: "created_at")
   final String? createdAt;

@@ -7,14 +7,14 @@ part of 'cart_item_dto.dart';
 // **************************************************************************
 
 CartItemDto _$CartItemDtoFromJson(Map<String, dynamic> json) => CartItemDto(
-  orderId: (json['order_id'] as num?)?.toInt(),
-  itemId: (json['item_id'] as num?)?.toInt(),
-  estimatedQuantity: (json['estimated_quantity'] as num?)?.toInt(),
-  price: json['price'] as String?,
-  pointsEarned: (json['points_earned'] as num?)?.toInt(),
+  orderId: parseNullableInt(json['order_id']),
+  itemId: parseNullableInt(json['item_id']),
+  estimatedQuantity: parseNullableInt(json['estimated_quantity']),
+  price: parseNullableString(json['price']),
+  pointsEarned: parseNullableInt(json['points_earned']),
   updatedAt: json['updated_at'] as String?,
   createdAt: json['created_at'] as String?,
-  id: (json['id'] as num?)?.toInt(),
+  id: parseNullableInt(json['id']),
 );
 
 Map<String, dynamic> _$CartItemDtoToJson(CartItemDto instance) =>
